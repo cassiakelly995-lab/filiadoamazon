@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>Cassia · Consultora Amazon Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090b;--surface:#111114;--surface2:#18181c;
+  --glass:rgba(255,255,255,0.03);--glass2:rgba(255,255,255,0.06);
+  --border:rgba(255,255,255,0.08);--border2:rgba(255,255,255,0.15);
+  --txt:#f0ede8;--txt2:#8a8780;--txt3:#3a3835;
+  --amz:#FF9900;--amzb:rgba(255,153,0,.13);--amze:rgba(255,153,0,.28);
+  --c0:#FF9900;--c0b:rgba(255,153,0,.12);--c0e:rgba(255,153,0,.22);
+  --c1:#ef4444;--c1b:rgba(239,68,68,.12);--c1e:rgba(239,68,68,.2);
+  --c2:#f59e0b;--c2b:rgba(245,158,11,.12);--c2e:rgba(245,158,11,.2);
+  --c3:#10b981;--c3b:rgba(16,185,129,.12);--c3e:rgba(16,185,129,.2);
+  --c4:#8b5cf6;--c4b:rgba(139,92,246,.12);--c4e:rgba(139,92,246,.2);
+  --c5:#ec4899;--c5b:rgba(236,72,153,.12);--c5e:rgba(236,72,153,.2);
+  --c6:#06b6d4;--c6b:rgba(6,182,212,.12);--c6e:rgba(6,182,212,.2);
+  --font:'Plus Jakarta Sans',sans-serif;
+  --mono:'DM Mono',monospace;
+  --r:13px;
+}
+.light{
+  --bg:#f5f3ef;--surface:#ffffff;--surface2:#f9f7f4;
+  --glass:rgba(0,0,0,0.03);--glass2:rgba(0,0,0,0.05);
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
+  --txt:#111110;--txt2:#55524e;--txt3:#b0ada9;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:var(--font);background:var(--bg);color:var(--txt);overflow-x:hidden;min-height:100vh;transition:background .25s,color .25s}
+
+.header{position:sticky;top:0;z-index:80;background:rgba(9,9,11,0.95);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid var(--border)}
+.light .header{background:rgba(245,243,239,0.97)}
+.header-top{display:flex;align-items:center;gap:10px;padding:12px 14px 10px}
+.logo{width:38px;height:38px;border-radius:10px;flex-shrink:0;background:linear-gradient(135deg,#FF9900,#cc7700);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 0 1px rgba(255,153,0,.4),0 4px 16px rgba(255,153,0,.2)}
+.htxt{flex:1;min-width:0}
+.htitle{font-size:14px;font-weight:800;color:var(--txt)}
+.htitle span{color:var(--amz)}
+.hsub{font-size:10px;color:var(--txt3);font-family:var(--mono);margin-top:1px}
+.hacts{display:flex;gap:6px;align-items:center}
+.ibtn{width:32px;height:32px;border-radius:8px;background:var(--glass);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;transition:all .15s}
+.ibtn:active{transform:scale(.9)}
+.cnt-badge{background:var(--amzb);border:1px solid var(--amze);color:var(--amz);font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;font-family:var(--mono);white-space:nowrap}
+
+.namebar{padding:0 14px 10px}
+.nwrap{display:flex;align-items:center;gap:8px;background:var(--glass2);border:1px solid var(--border);border-radius:9px;padding:7px 11px;transition:border-color .2s}
+.nwrap:focus-within{border-color:var(--amz)}
+.nlabel{font-size:10px;font-weight:700;color:var(--txt3);font-family:var(--mono);white-space:nowrap}
+.ninput{flex:1;background:none;border:none;outline:none;font-family:var(--font);font-size:12.5px;color:var(--txt);font-weight:600;min-width:0}
+.ninput::placeholder{color:var(--txt3)}
+.nclear{background:none;border:none;cursor:pointer;color:var(--txt3);font-size:14px;padding:0;line-height:1;display:none}
+.nclear.show{display:block}
+
+.srchwrap{padding:0 14px 10px}
+.srchi{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);border-radius:9px;padding:7px 11px;transition:border-color .2s}
+.srchi:focus-within{border-color:var(--border2)}
+.srchi svg{flex-shrink:0;opacity:.3}
+.srchinput{flex:1;background:none;border:none;outline:none;font-family:var(--font);font-size:12.5px;color:var(--txt);font-weight:500}
+.srchinput::placeholder{color:var(--txt3)}
+.srchclear{background:none;border:none;cursor:pointer;color:var(--txt3);font-size:16px;padding:0;line-height:1;display:none}
+.srchclear.show{display:block}
+
+.catbar{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 10px;gap:1px;border-top:1px solid var(--border)}
+.catbar::-webkit-scrollbar{display:none}
+.cbtn{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:9px 11px;font-family:var(--font);font-size:11px;font-weight:700;color:var(--txt3);cursor:pointer;background:none;border:none;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;position:relative}
+.cdot{position:absolute;top:6px;right:5px;width:5px;height:5px;border-radius:50%;display:none}
+.cbtn.has-fav .cdot{display:block;background:var(--amz)}
+.cbtn.a0{color:var(--c0);border-bottom-color:var(--c0)}
+.cbtn.a1{color:var(--c1);border-bottom-color:var(--c1)}
+.cbtn.a2{color:var(--c2);border-bottom-color:var(--c2)}
+.cbtn.a3{color:var(--c3);border-bottom-color:var(--c3)}
+.cbtn.a4{color:var(--c4);border-bottom-color:var(--c4)}
+.cbtn.a5{color:var(--c5);border-bottom-color:var(--c5)}
+.cbtn.a6{color:var(--c6);border-bottom-color:var(--c6)}
+.cbtn.a7{color:var(--amz);border-bottom-color:var(--amz)}
+.cbtn.a8{color:var(--c4);border-bottom-color:var(--c4)}
+
+.shead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px 6px}
+.sleft{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spill{font-size:10px;font-weight:800;padding:3px 10px;border-radius:20px;font-family:var(--mono);white-space:nowrap}
+.sp0{background:var(--c0b);color:var(--c0);border:1px solid var(--c0e)}
+.sp1{background:var(--c1b);color:var(--c1);border:1px solid var(--c1e)}
+.sp2{background:var(--c2b);color:var(--c2);border:1px solid var(--c2e)}
+.sp3{background:var(--c3b);color:var(--c3);border:1px solid var(--c3e)}
+.sp4{background:var(--c4b);color:var(--c4);border:1px solid var(--c4e)}
+.sp5{background:var(--c5b);color:var(--c5);border:1px solid var(--c5e)}
+.sp6{background:var(--c6b);color:var(--c6);border:1px solid var(--c6e)}
+.sp7{background:var(--amzb);color:var(--amz);border:1px solid var(--amze)}
+.sp8{background:var(--c4b);color:var(--c4);border:1px solid var(--c4e)}
+.sdesc{font-size:11px;color:var(--txt2);font-weight:500}
+.ssort{font-size:10px;font-weight:700;color:var(--txt3);background:var(--glass);border:1px solid var(--border);border-radius:7px;padding:3px 9px;cursor:pointer;font-family:var(--mono)}
+
+.list{display:flex;flex-direction:column;gap:8px;padding:4px 12px 120px}
+
+.mcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .18s;animation:ci .22s ease both}
+.mcard:hover{border-color:var(--border2)}
+@keyframes ci{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.acc{height:2px}
+.acc0{background:linear-gradient(90deg,transparent,var(--c0) 40%,transparent)}
+.acc1{background:linear-gradient(90deg,transparent,var(--c1) 40%,transparent)}
+.acc2{background:linear-gradient(90deg,transparent,var(--c2) 40%,transparent)}
+.acc3{background:linear-gradient(90deg,transparent,var(--c3) 40%,transparent)}
+.acc4{background:linear-gradient(90deg,transparent,var(--c4) 40%,transparent)}
+.acc5{background:linear-gradient(90deg,transparent,var(--c5) 40%,transparent)}
+.acc6{background:linear-gradient(90deg,transparent,var(--c6) 40%,transparent)}
+
+.cbody{padding:12px 12px 11px}
+.cmeta{display:flex;align-items:center;gap:7px;margin-bottom:9px}
+.cemoji{font-size:15px;width:32px;height:32px;border-radius:8px;background:var(--glass2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cinfo{flex:1;min-width:0}
+.clabel{font-size:11.5px;font-weight:800;line-height:1.25}
+.cl0{color:var(--c0)}.cl1{color:var(--c1)}.cl2{color:var(--c2)}.cl3{color:var(--c3)}.cl4{color:var(--c4)}.cl5{color:var(--c5)}.cl6{color:var(--c6)}
+.cmetarow{display:flex;align-items:center;gap:5px;margin-top:3px;flex-wrap:wrap}
+.cbadge{font-size:9px;font-weight:700;font-family:var(--mono);padding:2px 7px;border-radius:5px;border:1px solid}
+.cb0{background:var(--c0b);color:var(--c0);border-color:var(--c0e)}
+.cb1{background:var(--c1b);color:var(--c1);border-color:var(--c1e)}
+.cb2{background:var(--c2b);color:var(--c2);border-color:var(--c2e)}
+.cb3{background:var(--c3b);color:var(--c3);border-color:var(--c3e)}
+.cb4{background:var(--c4b);color:var(--c4);border-color:var(--c4e)}
+.cb5{background:var(--c5b);color:var(--c5);border-color:var(--c5e)}
+.cb6{background:var(--c6b);color:var(--c6);border-color:var(--c6e)}
+.ucnt{font-size:9px;color:var(--txt3);font-family:var(--mono)}
+.catop{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.fbtn{background:none;border:none;cursor:pointer;font-size:16px;padding:2px;line-height:1;transition:transform .15s;color:var(--txt3)}
+.fbtn:active{transform:scale(1.3)}
+.fbtn.on{color:var(--amz)}
+
+.msgbox{background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:12px;font-weight:500;color:var(--txt2);line-height:1.8;white-space:pre-wrap;margin-bottom:10px;position:relative;max-height:130px;overflow:hidden;transition:max-height .35s ease;cursor:pointer}
+.light .msgbox{background:rgba(0,0,0,.04)}
+.msgbox.exp{max-height:2000px}
+.msgfade{position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(to bottom,transparent,rgba(0,0,0,.2));pointer-events:none;border-radius:0 0 8px 8px;transition:opacity .2s}
+.light .msgfade{background:linear-gradient(to bottom,transparent,rgba(245,243,239,.95))}
+.msgbox.exp .msgfade{opacity:0}
+.charcnt{font-size:9px;color:var(--txt3);font-family:var(--mono);text-align:right;margin-top:-7px;margin-bottom:9px}
+
+.cfoot{display:flex;align-items:center;gap:7px}
+.tiptext{font-size:10px;color:var(--txt3);font-weight:500;flex:1;line-height:1.4}
+.bgroup{display:flex;gap:5px;flex-shrink:0}
+.btn{border:none;border-radius:7px;padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all .15s;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.btn-ic{background:var(--glass2);border:1px solid var(--border);color:var(--txt3);padding:7px 9px}
+.btn-ic:active{opacity:.7}
+.bcopy0{background:var(--c0b);color:var(--c0);border:1px solid var(--c0e)}
+.bcopy1{background:var(--c1b);color:var(--c1);border:1px solid var(--c1e)}
+.bcopy2{background:var(--c2b);color:var(--c2);border:1px solid var(--c2e)}
+.bcopy3{background:var(--c3b);color:var(--c3);border:1px solid var(--c3e)}
+.bcopy4{background:var(--c4b);color:var(--c4);border:1px solid var(--c4e)}
+.bcopy5{background:var(--c5b);color:var(--c5);border:1px solid var(--c5e)}
+.bcopy6{background:var(--c6b);color:var(--c6);border:1px solid var(--c6e)}
+.btn.done{background:rgba(16,185,129,.15)!important;color:#10b981!important;border-color:rgba(16,185,129,.25)!important}
+
+.custom-editor{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:8px;animation:ci .22s ease both}
+.cedhead{padding:12px 12px 8px;display:flex;align-items:center;gap:8px}
+.cedtitle{font-size:12px;font-weight:800;color:var(--txt);flex:1}
+.cedta{width:100%;background:rgba(0,0,0,.18);border:none;border-top:1px solid var(--border);outline:none;font-family:var(--font);font-size:12px;color:var(--txt);padding:10px 12px;resize:none;min-height:90px;line-height:1.7;font-weight:500}
+.light .cedta{background:rgba(0,0,0,.04)}
+.cedta::placeholder{color:var(--txt3)}
+.cedfoot{display:flex;align-items:center;gap:7px;padding:8px 12px;border-top:1px solid var(--border)}
+.cedli{flex:1;background:none;border:none;outline:none;font-family:var(--font);font-size:11px;color:var(--txt2);font-weight:600}
+.cedli::placeholder{color:var(--txt3)}
+.btnsave{background:var(--amzb);color:var(--amz);border:1px solid var(--amze);padding:6px 14px;font-size:11px;font-weight:700;border-radius:7px;cursor:pointer;font-family:var(--font)}
+.btnsave:active{opacity:.7}
+
+.empty{text-align:center;padding:60px 20px;color:var(--txt3);font-size:13px;display:none}
+.empty.show{display:block}
+.empty-icon{font-size:36px;margin-bottom:12px;opacity:.4}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--surface);border:1px solid rgba(16,185,129,.25);color:#10b981;font-size:12px;font-weight:700;padding:9px 18px;border-radius:40px;z-index:999;opacity:0;transition:all .25s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;box-shadow:0 12px 32px rgba(0,0,0,.6);font-family:var(--mono)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.warn{border-color:var(--amze);color:var(--amz)}
+
+.hint{text-align:center;font-size:10px;color:var(--txt3);padding:4px 0 2px;font-family:var(--mono)}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div class="logo">🛍️</div>
+    <div class="htxt">
+      <div class="htitle">Cassia · <span>Consultora Amazon</span></div>
+      <div class="hsub">Scripts WhatsApp · Substitua [Nome] automático</div>
+    </div>
+    <div class="hacts">
+      <div class="ibtn" onclick="toggleTheme()" id="themeBtn">🌙</div>
+      <div class="cnt-badge" id="cnt">0 scripts</div>
+    </div>
+  </div>
+
+  <div class="namebar">
+    <div class="nwrap">
+      <span class="nlabel">CLIENTE</span>
+      <input class="ninput" id="nameInput" type="text" placeholder="Digite o nome do cliente..." autocomplete="off" oninput="onName()">
+      <button class="nclear" id="nameClear" onclick="clearName()">✕</button>
+    </div>
+  </div>
+
+  <div class="srchwrap">
+    <div class="srchi">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input class="srchinput" id="searchInput" type="search" placeholder="Buscar script..." autocomplete="off" oninput="onSearch()">
+      <button class="srchclear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+  </div>
+
+  <div class="catbar" id="catbar"></div>
+</div>
+
+<div class="shead" id="shead"></div>
+<div class="hint" id="hint"></div>
+<div class="list" id="list"></div>
+<div class="empty" id="empty">
+  <div class="empty-icon">🔍</div>
+  <div>Nenhum script encontrado</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var CATS=[
+  {icon:'👋',label:'Abordagem'},
+  {icon:'🔍',label:'Consultoria'},
+  {icon:'📦',label:'Produto'},
+  {icon:'💰',label:'Fechar'},
+  {icon:'✅',label:'Pós-venda'},
+  {icon:'🔄',label:'Reativar'},
+  {icon:'🧠',label:'Gatilhos'},
+  {icon:'⭐',label:'Favoritos'},
+  {icon:'✏️',label:'Meus Scripts'}
+];
+var PLABEL=['👋 Abordagem','🔍 Consultoria','📦 Produto','💰 Fechamento','✅ Pós-venda','🔄 Reativação','🧠 Gatilhos','⭐ Favoritos','✏️ Meus Scripts'];
+var PDESC=['Primeiro contato e apresentação','Entender o que o cliente precisa','Apresentar o produto certo','Conduzir para a compra','Encantar após a venda','Recuperar clientes sumidos','Persuasão e psicologia de vendas','Seus scripts salvos','Scripts personalizados'];
+
+var DATA=[
+  // 0 ABORDAGEM
+  [
+    {emoji:'👋',label:'Apresentação — Tom Leve e Acolhedor',badge:'1º contato',tip:'Ideal para novo contato — sem pressão',text:'Oi, [Nome]! 😊 Tudo bem?\n\nMeu nome é Cassia e sou consultora Amazon — ajudo pessoas a encontrar exatamente o que precisam, com o melhor preço e segurança total.\n\nNão precisa comprar nada agora! Só quero te conhecer e entender o que você anda buscando. 💛\n\nPosso te ajudar com alguma coisa?'},
+    {emoji:'🛍️',label:'Apresentação com Proposta de Valor',badge:'Diferencial',tip:'Para quem já perguntou sobre Amazon',text:'Oi, [Nome]! 😊\n\nSou a Cassia, consultora Amazon! Meu trabalho é diferente de simplesmente jogar um link:\n\n✅ Ouço o que você precisa\n✅ Pesquiso as melhores opções pra você\n✅ Filtro por avaliação, custo-benefício e confiabilidade\n✅ Fico do seu lado até o produto chegar\n\nZero custo pra você — ganho comissão da Amazon quando você compra. 😊\n\nO que você está precisando hoje?'},
+    {emoji:'🎯',label:'Abordagem por Indicação',badge:'Alta confiança',tip:'Quando alguém te indicou para o cliente',text:'Oi, [Nome]! Tudo bem? 😊\n\n[Nome de quem indicou] me disse que você estava procurando [produto/categoria]!\n\nSou a Cassia, consultora Amazon — ajudo as pessoas a acharem o produto certo, sem garimpar horas na internet.\n\nMe conta mais sobre o que você precisa? Tipo de uso, orçamento aproximado... assim já te trago as melhores opções! 🛍️'},
+    {emoji:'🌅',label:'Bom Dia — Abertura de Conversa',badge:'Engajamento',tip:'Para clientes na sua lista de contatos',text:'Bom dia, [Nome]! ☀️\n\nPassei pra dar um oi e lembrar que estou à disposição sempre que precisar de algo na Amazon!\n\nSeja eletrônico, casa, beleza, livro, roupa — pesquiso pra você e indico as melhores opções com custo-benefício real. 🛍️\n\nTem algo que está de olho ou precisando? Me fala! 😊'},
+    {emoji:'📲',label:'Reapresentação Para Lista Fria',badge:'Reativação',tip:'Para contatos que ainda não te conhecem como consultora',text:'Oi, [Nome]! 👋\n\nTalvez você não saiba, mas comecei a trabalhar como consultora Amazon — ajudo as pessoas a encontrarem produtos com o melhor preço, avaliação e segurança.\n\nÉ gratuito! Você só compra se quiser, pelo app oficial da Amazon. Eu fico com uma comissãozinha por indicar. 😊\n\nSe um dia precisar de ajuda pra escolher qualquer coisa, me chama! Estou aqui. 💛'}
+  ],
+  // 1 CONSULTORIA
+  [
+    {emoji:'🔍',label:'Diagnóstico Completo — Entender a Necessidade',badge:'Essencial',tip:'Sempre faça isso antes de indicar qualquer produto',text:'[Nome], antes de te indicar qualquer coisa, preciso te entender melhor! 😊\n\nMe conta:\n\n1️⃣ O que você está precisando?\n2️⃣ Vai usar pra quê exatamente?\n3️⃣ Tem alguma marca preferida ou pode ser qualquer uma?\n4️⃣ Qual orçamento você tem em mente?\n5️⃣ Tem pressa ou pode aguardar o prazo normal de entrega?\n\nAssim te indico a opção certeira — sem erro! 🎯'},
+    {emoji:'💡',label:'Entender o Problema Real do Cliente',badge:'Consultivo',tip:'Quando o cliente não sabe exatamente o que quer',text:'[Nome], entendi! Mas antes de te indicar um produto específico, me ajuda a entender melhor o seu problema:\n\n🤔 O que está te incomodando hoje?\n📌 Já tentou alguma solução antes? Funcionou?\n💭 O resultado ideal pra você seria...?\n\nMuitas vezes o produto que parece óbvio não é o melhor pra situação. Quero te indicar o que realmente funciona! 😊'},
+    {emoji:'💰',label:'Entender o Orçamento com Naturalidade',badge:'Importante',tip:'Essencial antes de pesquisar — nunca pule esta etapa',text:'[Nome], ótimo! Já tenho uma ideia do que você precisa. 😊\n\nPra pesquisar as melhores opções pra você, me diz:\n\n💰 Tem um valor máximo em mente?\n\nNão precisa ser exato — pode ser uma faixa!\nEx: "até R$100", "entre R$200 e R$400", "sem limite, quero o melhor".\n\nAssim não te indico nada fora do seu conforto! 🎯'},
+    {emoji:'🎁',label:'Apresentação de 3 Opções',badge:'Método consultivo',tip:'Sempre apresente 3 opções: básica, ideal e premium',text:'[Nome], pesquisei pra você e separei 3 opções! 🎯\n\n🟢 OPÇÃO ECONÔMICA — R$[X]\n[Nome do produto]\n⭐ [X.X]/5 · [X]+ avaliações · [diferencial]\n\n🟡 OPÇÃO CUSTO-BENEFÍCIO — R$[X] ← recomendo!\n[Nome do produto]\n⭐ [X.X]/5 · [X]+ avaliações · [diferencial]\n\n🔵 OPÇÃO PREMIUM — R$[X]\n[Nome do produto]\n⭐ [X.X]/5 · [X]+ avaliações · [diferencial]\n\nQual se encaixa melhor no que você precisa? 😊'},
+    {emoji:'🏆',label:'Explicar Por Que Aquele Produto',badge:'Gera confiança',tip:'Justifique sua indicação com dados reais',text:'[Nome], te indico esse produto com convicção! Vou te explicar por quê: 🏆\n\n✅ Avaliação: [X.X]/5 com [X]+ compradores\n✅ [Principal diferencial]\n✅ [Segundo diferencial]\n✅ [Terceiro diferencial]\n✅ Marca [bem avaliada/confiável/com garantia]\n\n❌ O que eu descartei e por quê:\n• [Produto X]: avaliação baixa nas reviews detalhadas\n• [Produto Y]: preço não condiz com qualidade\n\nSe eu fosse comprar pra mim, escolheria esse. 😊'},
+    {emoji:'📊',label:'Comparativo Entre Produtos',badge:'Decisão facilitada',tip:'Use quando o cliente está em dúvida entre dois',text:'[Nome], vou montar um comparativo pra facilitar sua decisão! 📊\n\n━━━━━━━━━━━━━━━━━\n🅰️ [Produto A]\n💰 Preço: R$[X]\n⭐ Avaliação: [X.X]/5\n✅ Pontos fortes: [1], [2]\n⚠️ Atenção: [ponto fraco]\n━━━━━━━━━━━━━━━━━\n🅱️ [Produto B]\n💰 Preço: R$[X]\n⭐ Avaliação: [X.X]/5\n✅ Pontos fortes: [1], [2]\n⚠️ Atenção: [ponto fraco]\n━━━━━━━━━━━━━━━━━\n\nMinha recomendação: [A ou B], porque [motivo].\n\nO que você acha? 😊'}
+  ],
+  // 2 PRODUTO
+  [
+    {emoji:'📦',label:'Apresentação de Produto — Completa',badge:'Informativo',tip:'Use para apresentar o produto escolhido com detalhes',text:'[Nome], encontrei a opção perfeita pra você! 🎯\n\n📦 [NOME DO PRODUTO]\n\n💰 Preço: R$[X] (com frete grátis!)\n⭐ Avaliação: [X.X]/5 estrelas\n👥 [X.000]+ compradores satisfeitos\n🚚 Entrega estimada: [X] a [X] dias\n✅ Vendido pela Amazon (100% confiável)\n\n🌟 Por que esse:\n• [Diferencial 1]\n• [Diferencial 2]\n• [Diferencial 3]\n\n🔗 Link direto: [seu link de afiliada]\n\nO que acha? Tem alguma dúvida? 😊'},
+    {emoji:'⭐',label:'Destacar as Avaliações Reais',badge:'Prova social',tip:'Compartilhe reviews reais para gerar confiança',text:'[Nome], olha o que os compradores estão falando desse produto! 👇\n\n⭐⭐⭐⭐⭐ "[Review real 1]"\n— [Nome do comprador na Amazon]\n\n⭐⭐⭐⭐⭐ "[Review real 2]"\n— [Nome do comprador na Amazon]\n\n⭐⭐⭐⭐⭐ "[Review real 3]"\n— [Nome do comprador na Amazon]\n\nSão [X.000]+ avaliações com média [X.X]/5. Não tem como ir errado! 😊\n\nLink: [seu link de afiliada]'},
+    {emoji:'🚚',label:'Explicar Entrega e Segurança Amazon',badge:'Gera segurança',tip:'Para clientes com dúvidas sobre compra online',text:'[Nome], sobre a entrega e segurança! 📦\n\n🚚 Entrega:\n• Prazo: [X] a [X] dias úteis\n• Rastreamento em tempo real no app\n• Notificação a cada atualização\n• Frete: GRÁTIS ✅\n\n🔐 Segurança total:\n• Pagamento no app oficial Amazon\n• Dinheiro protegido até você receber\n• Se não chegar: reembolso 100%\n• Se vier errado: troca ou devolução grátis\n\nA Amazon é uma das maiores empresas do mundo — você está em boas mãos! 😊'},
+    {emoji:'💳',label:'Formas de Pagamento — Todas as Opções',badge:'Facilita decisão',tip:'Mostre todas as opções para remover objeções financeiras',text:'[Nome], sobre pagamento na Amazon! 💳\n\n⚡ PIX — aprovação imediata + desconto extra\n💳 Cartão de crédito — até 12x SEM juros\n💳 Cartão de débito — aprovação na hora\n📄 Boleto — vence em 3 dias úteis\n\n💰 Parcelado fica:\n• R$[X] em 6x = R$[Y]/mês\n• R$[X] em 12x = R$[Y]/mês\n\nQual forma fica melhor pra você? 😊'},
+    {emoji:'🎁',label:'Produto Como Presente',badge:'Nicho específico',tip:'Quando o cliente está comprando para presentear alguém',text:'[Nome], que ideia linda presentear com isso! 🎁\n\nPra comprar como presente, presta atenção nessas dicas:\n\n✅ Escolha a cor/tamanho mais neutro\n✅ Na Amazon tem opção de embrulho para presente\n✅ Pode enviar direto no endereço da pessoa\n✅ A nota fiscal não mostra o preço\n✅ Se não gostar: 30 dias para troca grátis\n\nVou te mandar o link já com a melhor opção de cor/tamanho pra presente! 😊\n\n🔗 [seu link de afiliada]'},
+    {emoji:'📱',label:'Como Comprar — Passo a Passo',badge:'Para iniciantes',tip:'Para quem nunca comprou na Amazon',text:'[Nome], nunca comprou na Amazon? Sem problema — é super simples! 📱\n\n1️⃣ Baixa o app Amazon (grátis)\n2️⃣ Cria uma conta com seu e-mail\n3️⃣ Clica no link que vou te mandar\n4️⃣ Escolhe a forma de pagamento\n5️⃣ Confirma seu endereço\n6️⃣ Finaliza o pedido — pronto! 🎉\n\nLeva menos de 5 minutos!\n\nFica tranquil@, estou aqui pra te guiar em cada passo. Me chama se travar em algum lugar! 😊'}
+  ],
+  // 3 FECHAMENTO
+  [
+    {emoji:'✍️',label:'Fechamento Suave — Sem Pressão',badge:'Alta conversão',tip:'Para conduzir o cliente para a compra com leveza',text:'[Nome], o que acha? Ficou alguma dúvida sobre esse produto? 😊\n\nSe quiser, posso:\n🔗 Te mandar o link direto\n📸 Te mostrar mais fotos reais\n⭐ Te mostrar mais avaliações\n💳 Calcular o parcelamento\n\nÉ só falar! Estou aqui pra facilitar pra você. 💛'},
+    {emoji:'⏰',label:'Fechamento com Urgência Real',badge:'Funciona',tip:'Use apenas quando for verdade — preço ou estoque',text:'[Nome], antes de decidir, preciso te contar uma coisa! ⚠️\n\nVerifiquei agora e esse produto está:\n\n🔥 Com [X]% de desconto (promoção temporária)\n📦 Com apenas [X] unidades em estoque\n⏰ O preço promocional termina [hoje/amanhã]\n\nNão quero que você perca essa oportunidade e depois fique com aquela sensação de "devia ter comprado". 😔\n\nMe confirma e já te mando o link! Finaliza rápido que garante o preço. 🎯'},
+    {emoji:'💸',label:'Contornar Objeção de Preço',badge:'Salva venda',tip:'Quando o cliente acha caro — reformule o valor',text:'[Nome], entendo que parece um investimento! Mas olha essa perspectiva: 🤔\n\nR$[X] dividido por [vida útil]:\n= R$[Y] por dia\n\nPor esse valor você tem:\n✅ [Benefício 1]\n✅ [Benefício 2]\n✅ [Benefício 3]\n✅ Garantia de [X] meses\n\nE ainda tem o parcelamento:\n💳 12x de R$[Z] sem juros\n\nVale a pena quando a gente vê assim, né? 😊\nO que acha?'},
+    {emoji:'🤔',label:'"Vou Pensar" — Manter o Interesse',badge:'Recuperação',tip:'Para quando o cliente está indeciso',text:'[Nome], claro, faz bem pensar! 😊\n\nDeixa eu te ajudar a pensar mais rápido:\n\n✅ Já pesquisei pra você — economizei seu tempo\n✅ Esse produto tem [X.X]/5 de avaliação\n✅ [X]+ pessoas já compraram e aprovaram\n✅ Devolução grátis em 30 dias se não gostar\n✅ Risco zero\n\nO que ainda te deixa em dúvida? Me fala que a gente resolve! 💛'},
+    {emoji:'🎯',label:'Fechamento Direto — Link Pronto',badge:'Objetivo',tip:'Quando o cliente já demonstrou que quer comprar',text:'[Nome], perfeito! Já separei tudo pra você: 🎯\n\n📦 Produto: [nome]\n💰 Preço: R$[X]\n🚚 Frete: GRÁTIS\n⏰ Entrega: [X] a [X] dias\n\n🔗 Link direto: [seu link de afiliada]\n\nÉ só clicar, escolher a forma de pagamento e confirmar o endereço!\n\nQualquer dúvida durante a compra, me chama — estou aqui! 😊'},
+    {emoji:'🛡️',label:'Reforçar Segurança na Hora de Comprar',badge:'Remove medo',tip:'Para clientes que hesitam na hora de clicar',text:'[Nome], pode comprar com total tranquilidade! 🛡️\n\n🔐 Garantias que você tem:\n• Pagamento 100% seguro — só no app Amazon\n• Dinheiro fica retido até você receber\n• Se não chegar: reembolso total automático\n• Se vier com defeito: troca ou devolução grátis\n• Prazo de 30 dias para reclamar qualquer coisa\n\nA Amazon é a maior loja online do mundo — eles não brincam com segurança! 😊\n\nPode ir! 🎉'}
+  ],
+  // 4 PÓS-VENDA
+  [
+    {emoji:'🎉',label:'Confirmação de Pedido — Encantamento',badge:'Essencial',tip:'Envie assim que o cliente confirmar a compra',text:'[Nome], que ótima escolha! 🎉\n\nSeu pedido foi confirmado! Em breve você recebe o código de rastreamento no e-mail e pode acompanhar pelo app Amazon.\n\n📦 Previsão de entrega: [X] a [X] dias\n\nAlguma dúvida durante a entrega, me chama! Estou aqui pra você até o produto chegar na sua mão. 💛\n\nMal posso esperar pra saber o que você vai achar! 😊'},
+    {emoji:'🚚',label:'Atualização de Rastreamento',badge:'Proativo',tip:'Envie quando o produto saiu para entrega',text:'[Nome], boa notícia! 📦\n\nSeu produto saiu para entrega hoje!\n\n📍 Código de rastreamento: [código]\n🗺️ Você pode acompanhar pelo app Amazon ou pelo site dos Correios\n\nSe tiver qualquer problema na entrega, me avisa na hora — sei exatamente o que fazer! 😊\n\nAnsiosa pra saber o que você vai achar! 💛'},
+    {emoji:'💛',label:'Follow-up Pós Entrega',badge:'Fideliza muito',tip:'Envie 1-2 dias após confirmação de entrega',text:'Oi, [Nome]! 😊\n\nO produto já chegou pra você? Fico curiosa pra saber!\n\nSe puder me contar o que achou, fico muito feliz. E se quiser deixar uma avaliação na Amazon, me ajuda demais — e você ainda ganha pontos por isso! ⭐\n\nE olha: se tiver QUALQUER coisa errada — me chama antes de qualquer coisa. Resolvo na hora, sem dor de cabeça! 💪\n\nO que achou? 😊'},
+    {emoji:'⭐',label:'Pedir Avaliação na Amazon',badge:'Aumenta autoridade',tip:'Para clientes que adoraram o produto',text:'[Nome], que bom que você adorou! 🎉\n\nVocê poderia me fazer um favor enorme? 🙏\n\nSe quiser deixar uma avaliação na Amazon sobre o produto, me ajuda muito! É rapidinho:\n\n1️⃣ Abre o app Amazon\n2️⃣ Vai em "Meus Pedidos"\n3️⃣ Clica no produto\n4️⃣ Clica em "Escrever uma avaliação"\n5️⃣ Dá as estrelinhas e escreve o que achou!\n\nSua opinião ajuda outros compradores e me motiva muito! 💛'},
+    {emoji:'🔄',label:'Indicação de Produto Complementar',badge:'Aumenta vendas',tip:'Ofereça algo relacionado após a 1ª compra',text:'[Nome], que bom que adorou! 😊\n\nJá que você tem o [produto comprado], achei que você ia gostar de saber:\n\n💡 Existe um [produto complementar] que combina perfeitamente com ele!\n\n✅ [Benefício 1 do produto complementar]\n✅ [Benefício 2]\n✅ R$[X] com frete grátis\n⭐ [X.X]/5 de avaliação\n\nQuero indicar porque realmente faz diferença usar os dois juntos. Quer que eu te mande o link? 😊'},
+    {emoji:'🎁',label:'Surpresa Pós-Venda — Fidelização',badge:'Diferencial',tip:'Para transformar clientes em fãs',text:'[Nome], vim te dar uma surpresa! 🎁\n\nComo cliente especial, separei pra você:\n\n🏷️ Um cupom exclusivo Amazon: [CUPOM]\n💰 Desconto de R$[X] em qualquer compra\n📅 Válido até [data]\n\nUse quando quiser, sem compromisso! É minha forma de dizer obrigada pela confiança. 💛\n\nTem alguma coisa que você está de olho ou precisando? Me fala! 😊'}
+  ],
+  // 5 REATIVAÇÃO
+  [
+    {emoji:'💤',label:'Reativar Cliente Sumido — Leve',badge:'Reativação',tip:'Para clientes que não compram há 30+ dias',text:'Oi, [Nome]! Faz um tempinho que a gente não fala! 💛\n\nPassei só pra dar um oi e ver se está tudo bem por aí!\n\nEm algum momento preciso de alguma coisa na Amazon, pode me chamar! Adoro ajudar a encontrar a opção certa sem garimpar horas. 😊\n\nTem algo que está de olho? Ou precisando de alguma coisa?'},
+    {emoji:'🔥',label:'Reativar com Oferta Exclusiva',badge:'Urgência',tip:'Quando tem uma promoção real para oferecer',text:'[Nome], sumida! 😄 Vim com uma novidade boa!\n\nEncontrei uma promoção que sei que você vai gostar:\n\n🔥 [Produto] com [X]% OFF\n💰 De R$[X] por R$[Y]\n🚚 Frete grátis\n⏰ Promoção válida até [data]\n\nPensei em você quando vi! Quer que eu te mande o link? 😊'},
+    {emoji:'🎂',label:'Reativar no Aniversário',badge:'Afetivo',tip:'Guardar datas é um superpoder de relacionamento',text:'[Nome]!!! Feliz aniversário! 🎂🎊\n\nQue seu novo ano seja cheio de saúde, alegria e muito amor!\n\nNão ia deixar passar sem um presentinho:\n\n🎁 Separei um produto especial pra você se presentear:\n[produto que combina com o perfil dela]\n\n💰 R$[X] com frete grátis\n✨ Você merece!\n\nQuer dar uma olhadinha? É o meu jeito de dizer: obrigada por confiar em mim! 💛'},
+    {emoji:'📸',label:'Reativar com Novidade de Produto',badge:'Curiosidade',tip:'Para despertar interesse sem pressão',text:'[Nome], tudo bem? 😊\n\nPassei porque encontrei algo que me lembrou de você! \n\n📦 [Nome do produto]\n💡 [Por que lembrou dela]\n⭐ [X.X]/5 com [X]+ avaliações\n💰 R$[X] com frete grátis\n\nNão é pressão, é só porque vi e achei que você ia gostar de saber! 😄\n\nQuer dar uma olhada?'},
+    {emoji:'❓',label:'Pesquisa de Satisfação Reativadora',badge:'Inteligente',tip:'Reabre conversa de forma natural e consultiva',text:'Oi, [Nome]! 😊\n\nFaz um tempo que não falamos e fico curiosa — aquele [produto que comprou] ainda está sendo útil pra você?\n\nPergunto porque quero entender se fiz uma boa indicação! Adoro saber se as pessoas ficaram satisfeitas. 💛\n\nE se quiser, tem outras novidades que achei que podem te interessar — mas sem pressão! É só falar. 😊'}
+  ],
+  // 6 GATILHOS
+  [
+    {emoji:'🧠',label:'Prova Social com Dados Reais',badge:'Persuasão',tip:'Use números reais — nunca invente',text:'[Nome], deixa eu te mostrar o que outras pessoas estão falando! 👇\n\n📊 Dados desse produto hoje:\n• [X.000]+ compradores só esse mês\n• ⭐ [X.X]/5 de satisfação média\n• [X]% das avaliações são 5 estrelas\n• Recomendado [X] vezes por consultores Amazon\n\n💬 Clientes reais:\n"[Review 1]"\n"[Review 2]"\n\nQuando tanta gente aprova, a chance de erro é mínima! 😊'},
+    {emoji:'🎯',label:'Autoridade Consultiva',badge:'Credibilidade',tip:'Posicione-se como especialista de confiança',text:'[Nome], posso te dar uma dica como consultora? 🎯\n\nAnalisei [X]+ opções desse tipo de produto antes de te indicar essa.\n\nDescartei porque:\n❌ [Produto X] — avaliação baixa nas fotos de clientes\n❌ [Produto Y] — muitas reclamações sobre durabilidade\n❌ [Produto Z] — preço não condiz com qualidade\n\nEscolhi esse porque:\n✅ [Motivo 1]\n✅ [Motivo 2]\n✅ [Motivo 3]\n\nVocê não precisa fazer esse garimpo — eu já fiz pra você! 😊'},
+    {emoji:'💛',label:'Reciprocidade — Dar Valor Antes',badge:'Conexão',tip:'Ofereça dicas gratuitas antes de qualquer venda',text:'[Nome], antes de qualquer coisa, quero te dar uma dica gratuita! 🎁\n\n💡 [Dica valiosa sobre o nicho/produto]\n\n💡 [Outra dica útil]\n\n💡 [Informação que ela provavelmente não sabe]\n\nIsso não tem nada a ver com venda — só quero mostrar que sou de confiança e que me importo com quem me chama. 💛\n\nSe um dia quiser ajuda pra escolher [produto], estou aqui! 😊'},
+    {emoji:'😨',label:'FOMO — Medo de Perder (Ético)',badge:'Urgência',tip:'Use apenas quando for 100% verdade',text:'[Nome], não queria te deixar passar por isso... 😰\n\nO produto que te indiquei:\n⚠️ Subiu de preço nas últimas horas (de R$[X] para R$[Y])\n⚠️ Estoque: restam apenas [X] unidades\n⚠️ Promoção encerra em [X] horas\n\nNão quero que você pague mais caro depois. 😔\n\nSe quiser garantir o preço de hoje, me fala agora que te mando o link direto! 🔒'},
+    {emoji:'🤝',label:'Comprometimento Gradual',badge:'Psicologia avançada',tip:'Peça pequenas concordâncias antes de apresentar o produto',text:'[Nome], posso te fazer uma pergunta? 🤔\n\nVocê concorda que economizar em produto de qualidade é importante?\n\n[Aguarda resposta]\n\nE você concorda que pesquisar muito tempo na internet também tem um custo — do seu tempo?\n\n[Aguarda resposta]\n\nEntão o que eu faço é exatamente isso: economizo seu dinheiro E seu tempo, de uma vez só. 😊\n\nPosso te mostrar o que encontrei pra você?'},
+    {emoji:'💎',label:'Valor Percebido — Reformulação',badge:'Aumenta valor',tip:'Quando o cliente acha que não precisa ou é luxo',text:'[Nome], quero te mostrar uma coisa! 💎\n\nA maioria das pessoas vê o preço e pensa: "Não preciso disso."\n\nMas quando a gente calcula o valor real:\n\n💰 R$[X] ÷ [X] meses de uso = R$[Y]/mês\nR$[Y]/mês ÷ 30 dias = R$[Z]/dia\n\nR$[Z] por dia pra ter:\n✅ [Benefício 1]\n✅ [Benefício 2]\n✅ [Benefício 3]\n\nFicou diferente vendo assim, né? 😊'}
+  ],
+  // 7 FAVORITOS
+  [],
+  // 8 MEUS SCRIPTS
+  []
+];
+
+var cur=0,searchQ='',clientName='',isDark=true,sortMode='default';
+var useCounts={},favorites={},customScripts=[];
+
+function loadState(){
+  try{
+    var uc=localStorage.getItem('amz_uc');if(uc)useCounts=JSON.parse(uc);
+    var fv=localStorage.getItem('amz_fv');if(fv)favorites=JSON.parse(fv);
+    var cs=localStorage.getItem('amz_cs');if(cs)customScripts=JSON.parse(cs);
+    var th=localStorage.getItem('amz_th');
+    if(th==='light'){isDark=false;document.body.classList.add('light');document.getElementById('themeBtn').textContent='☀️';}
+  }catch(e){}
+}
+function save(){
+  try{
+    localStorage.setItem('amz_uc',JSON.stringify(useCounts));
+    localStorage.setItem('amz_fv',JSON.stringify(favorites));
+    localStorage.setItem('amz_cs',JSON.stringify(customScripts));
+  }catch(e){}
+}
+function getCount(c,i){return useCounts[c+'-'+i]||0;}
+function incCount(c,i){var k=c+'-'+i;useCounts[k]=(useCounts[k]||0)+1;save();}
+function isFav(c,i){return!!favorites[c+'-'+i];}
+function toggleFav(c,i){
+  var k=c+'-'+i;
+  if(favorites[k])delete favorites[k];else favorites[k]=true;
+  save();rebuildFav();updateDots();render();
+}
+function rebuildFav(){
+  DATA[7]=[];
+  for(var c=0;c<7;c++)for(var i=0;i<DATA[c].length;i++)if(favorites[c+'-'+i])DATA[7].push(DATA[c][i]);
+}
+function updateDots(){
+  for(var c=0;c<7;c++){
+    var any=false;
+    for(var i=0;i<DATA[c].length;i++)if(favorites[c+'-'+i]){any=true;break;}
+    var b=document.getElementById('cb'+c);
+    if(b){if(any)b.classList.add('has-fav');else b.classList.remove('has-fav');}
+  }
+}
+function syncCustom(){
+  DATA[8]=customScripts.map(function(s){return{emoji:s.emoji||'✏️',label:s.label||'Meu Script',badge:'Personalizado',tip:'Script criado por você',text:s.text};});
+}
+
+function buildCatbar(){
+  var bar=document.getElementById('catbar'),h='';
+  for(var i=0;i<CATS.length;i++){
+    h+='<button class="cbtn'+(i===0?' a0':'')+'" id="cb'+i+'" onclick="setCat('+i+')">'
+      +'<span>'+CATS[i].icon+'</span>'+CATS[i].label
+      +'<span class="cdot"></span></button>';
+  }
+  bar.innerHTML=h;
+}
+
+function setCat(i){
+  cur=i;searchQ='';
+  document.getElementById('searchInput').value='';
+  document.getElementById('searchClear').className='srchclear';
+  for(var j=0;j<CATS.length;j++){
+    var b=document.getElementById('cb'+j);
+    b.className=b.className.replace(/\ba\d\b/,'').trim()+(j===i?' a'+j:'');
+  }
+  render();
+}
+
+function onName(){
+  clientName=document.getElementById('nameInput').value;
+  document.getElementById('nameClear').className=clientName?'nclear show':'nclear';
+  render();
+}
+function clearName(){document.getElementById('nameInput').value='';clientName='';document.getElementById('nameClear').className='nclear';render();}
+function onSearch(){
+  searchQ=document.getElementById('searchInput').value.toLowerCase().trim();
+  document.getElementById('searchClear').className=searchQ?'srchclear show':'srchclear';
+  render();
+}
+function clearSearch(){document.getElementById('searchInput').value='';searchQ='';document.getElementById('searchClear').className='srchclear';render();}
+function toggleTheme(){
+  isDark=!isDark;
+  document.body.classList.toggle('light',!isDark);
+  document.getElementById('themeBtn').textContent=isDark?'🌙':'☀️';
+  try{localStorage.setItem('amz_th',isDark?'dark':'light');}catch(e){}
+}
+function toggleSort(){sortMode=sortMode==='default'?'mostUsed':'default';render();}
+function expandCard(i){
+  var b=document.getElementById('mb'+i);
+  if(!b)return;
+  var exp=b.classList.toggle('exp');
+  document.getElementById('be'+i).textContent=exp?'⤡':'⤢';
+}
+
+function applyName(text){
+  if(!clientName)return text;
+  return text.replace(/\[Nome\]/g,clientName);
+}
+
+function render(){
+  var items,isSearch=!!searchQ;
+  if(isSearch){
+    items=[];
+    for(var c=0;c<7;c++)for(var k=0;k<DATA[c].length;k++){
+      var m=DATA[c][k];
+      if((m.label+m.text+m.badge).toLowerCase().indexOf(searchQ)>=0)items.push({m:m,c:c,i:k,custom:false});
+    }
+    for(var k=0;k<customScripts.length;k++){var m=DATA[8][k];if(m&&(m.label+m.text).toLowerCase().indexOf(searchQ)>=0)items.push({m:m,c:8,i:k,custom:true});}
+  } else if(cur===7){
+    rebuildFav();items=DATA[7].map(function(m,i){return{m:m,c:7,i:i,custom:false};});
+  } else if(cur===8){
+    syncCustom();items=DATA[8].map(function(m,i){return{m:m,c:8,i:i,custom:true};});
+  } else {
+    items=DATA[cur].map(function(m,i){return{m:m,c:cur,i:i,custom:false};});
+    if(sortMode==='mostUsed')items.sort(function(a,b){return getCount(b.c,b.i)-getCount(a.c,a.i);});
+  }
+
+  var sh=document.getElementById('shead');
+  if(isSearch){
+    sh.innerHTML='<div class="sleft"><span class="spill sp0">🔍 Busca</span><span class="sdesc">'+items.length+' resultado'+(items.length!==1?'s':'')+' para "'+esc(searchQ)+'"</span></div>';
+  } else {
+    var sl=sortMode==='mostUsed'?'📊 Mais usados':'⇅ Ordenar';
+    sh.innerHTML='<div class="sleft"><span class="spill sp'+Math.min(cur,8)+'">'+PLABEL[cur]+'</span><span class="sdesc">'+PDESC[cur]+'</span></div>'
+      +(cur<7?'<button class="ssort" onclick="toggleSort()">'+sl+'</button>':'');
+  }
+
+  document.getElementById('cnt').textContent=items.length+' scripts';
+  document.getElementById('empty').className=items.length===0?'empty show':'empty';
+  document.getElementById('hint').textContent=clientName?'✦ Mensagens com "'+clientName+'" aplicado':'';
+
+  var h='';
+  if(cur===8&&!isSearch){
+    h+='<div class="custom-editor">'
+      +'<div class="cedhead"><span style="font-size:18px">✏️</span><span class="cedtitle">Criar Novo Script</span></div>'
+      +'<textarea class="cedta" id="newText" placeholder="Digite seu script personalizado...\n\nUse [Nome] para inserir o nome do cliente automaticamente."></textarea>'
+      +'<div class="cedfoot"><input class="cedli" id="newLabel" placeholder="Nome do script (ex: Oferta Especial)"><button class="btnsave" onclick="saveCustom()">+ Salvar</button></div>'
+      +'</div>';
+  }
+
+  for(var ii=0;ii<items.length;ii++){
+    var item=items[ii],m=item.m,cl=item.c>6?4:item.c;
+    var origCat=item.c,origIdx=item.i;
+    var faved=origCat<7?isFav(origCat,origIdx):false;
+    var cnt=origCat<8?getCount(origCat,origIdx):0;
+    var raw=applyName(m.text),txt=esc(raw);
+    var delay=(ii*0.032)+'s';
+    h+='<div class="mcard" style="animation-delay:'+delay+'">'
+      +'<div class="acc acc'+cl+'"></div>'
+      +'<div class="cbody">'
+        +'<div class="cmeta">'
+          +'<div class="cemoji">'+m.emoji+'</div>'
+          +'<div class="cinfo">'
+            +'<div class="clabel cl'+cl+'">'+esc(m.label)+'</div>'
+            +'<div class="cmetarow">'
+              +'<span class="cbadge cb'+cl+'">'+esc(m.badge)+'</span>'
+              +(cnt>0?'<span class="ucnt">· '+cnt+'x usado</span>':'')
+            +'</div>'
+          +'</div>'
+          +'<div class="catop">'
+            +(origCat<7?'<button class="fbtn'+(faved?' on':'')+'" onclick="toggleFav('+origCat+','+origIdx+')">'+(faved?'⭐':'☆')+'</button>':'')
+            +(item.custom?'<button class="fbtn" onclick="delCustom('+origIdx+')" style="font-size:13px">🗑️</button>':'')
+          +'</div>'
+        +'</div>'
+        +'<div class="msgbox" id="mb'+ii+'" onclick="expandCard('+ii+')">'
+          +'<div class="msgfade" id="mf'+ii+'"></div>'
+          +txt
+        +'</div>'
+        +'<div class="charcnt">'+raw.length+' caracteres</div>'
+        +'<div class="cfoot">'
+          +'<span class="tiptext">💡 '+esc(m.tip)+'</span>'
+          +'<div class="bgroup">'
+            +'<button class="btn btn-ic" id="be'+ii+'" onclick="expandCard('+ii+')" title="Expandir">⤢</button>'
+            +'<button class="btn bcopy'+cl+'" id="bc'+ii+'" onclick="cp('+ii+','+origCat+','+origIdx+',\''+ea(raw)+'\')">Copiar</button>'
+          +'</div>'
+        +'</div>'
+      +'</div>'
+    +'</div>';
+  }
+  document.getElementById('list').innerHTML=h;
+  if(!isSearch)window.scrollTo(0,0);
+}
+
+function cp(ci,cat,idx,rawText){
+  var text=rawText.replace(/\\n/g,'\n');
+  var btn=document.getElementById('bc'+ci);
+  if(!btn)return;
+  var pc=btn.className,pt=btn.textContent;
+  function ok(){
+    incCount(cat,idx);
+    btn.textContent='✓ Copiado!';
+    btn.className=btn.className+' done';
+    showToast('✓ Copiado! Cole no WhatsApp');
+    setTimeout(function(){if(btn){btn.textContent=pt;btn.className=pc;}},2200);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok).catch(function(){fb(text,ok);});
+  else fb(text,ok);
+}
+function fb(text,cb){
+  var ta=document.createElement('textarea');ta.value=text;ta.style.cssText='position:fixed;opacity:0';
+  document.body.appendChild(ta);ta.focus();ta.select();
+  try{document.execCommand('copy');}catch(e){}
+  document.body.removeChild(ta);if(cb)cb();
+}
+
+function saveCustom(){
+  var text=document.getElementById('newText').value.trim();
+  var label=document.getElementById('newLabel').value.trim()||'Meu Script';
+  if(!text){showToast('⚠ Digite uma mensagem','warn');return;}
+  customScripts.push({emoji:'✏️',label:label,text:text});
+  save();syncCustom();
+  document.getElementById('newText').value='';document.getElementById('newLabel').value='';
+  render();showToast('✓ Script salvo!');
+}
+function delCustom(idx){
+  if(!confirm('Excluir este script?'))return;
+  customScripts.splice(idx,1);save();syncCustom();render();showToast('🗑 Script excluído','warn');
+}
+
+var toastT=null;
+function showToast(msg,type){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast'+(type==='warn'?' warn':'')+' show';
+  if(toastT)clearTimeout(toastT);
+  toastT=setTimeout(function(){t.classList.remove('show');},2200);
+}
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function ea(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,'\\x27').replace(/\n/g,'\\n');}
+
+loadState();rebuildFav();syncCustom();buildCatbar();updateDots();render();
+</script>
+</body>
+</html>
